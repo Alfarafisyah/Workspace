@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nailah’s Workspace</title>
+<meta name="claude:search" content="Ruang kerja bergaya sihir dengan quest harian, utama dan sampingan serta senarai tugasan murid ikut subjek. Pengguna boleh tambah, tanda siap dan kumpul XP.">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ecf7;--card:#fff;--ink:#252343;--mute:#66648a;--line:#cdd0e6;--acc:#5b46b8;--on:#fff;--late:#b3263e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17162b;--card:#232140;--ink:#eeeafd;--mute:#a5a1c8;--line:#3b3862;--acc:#f2c46d;--on:#241a05;--late:#ff8fa0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17162b;--card:#232140;--ink:#eeeafd;--mute:#a5a1c8;--line:#3b3862;--acc:#f2c46d;--on:#241a05;--late:#ff8fa0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:20px 16px}
+h1,h2,h3{font-family:'Grenze Gotisch',Georgia,serif;margin:0}h1{font-size:2.6rem}
+progress{width:100%;height:10px;accent-color:var(--acc)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:16px 0 28px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+button{cursor:pointer}.go{background:var(--acc);color:var(--on);border:0;font-weight:700}
+form{display:flex;gap:6px;flex-wrap:wrap}form input{flex:1 1 140px}
+label{flex:1 1 140px;font-size:.85rem;color:var(--mute)}label input{width:100%;color:var(--ink)}
+ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+li span{flex:1}li input{width:20px;height:20px;accent-color:var(--acc)}li.done span{text-decoration:line-through;color:var(--mute)}
+li button{border:0;padding:0 6px}small{display:block;color:var(--mute)}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ring{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:.85rem}.late small{color:var(--late);font-weight:700}
+select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#tabs button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+summary{cursor:pointer;padding:6px 0}details ul label{display:flex;gap:8px;color:var(--ink);font-size:1rem}details ul label input{width:20px}
+#roster{margin:12px 0}.task{display:block}.task.late>small{color:var(--late)}
+#cat{flex:none;width:80px;height:auto}
+.pic{display:block;max-width:min(100%,320px);max-height:320px;border-radius:10px;margin:6px 0}
+.up{display:inline-block;position:relative;margin:6px 0;padding:8px 14px;border-radius:8px;background:var(--acc);color:var(--on);font-size:1rem;cursor:pointer}.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.up:focus-within{outline:2px solid var(--ink)}
+.up[hidden]{display:none}
+li.pupil{display:block}.rings{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}.sub{display:grid;justify-items:center;text-align:center;width:80px}
+</style>
+</head>
+<body>
+<main>
+<div class="head"><h1>Nailah’s Workspace</h1>
+<svg id="cat" viewBox="0 0 120 120" role="img" aria-label="Anak kucing parsi">
+<g fill="#fff6e8" stroke="#8a6f66" stroke-width="2" stroke-linejoin="round">
+<path d="M86 108q32 2 26-30q-3-12-12-6q9 20-16 22z"/>
+<path d="M30 112q-8-4-3-12q-4-24 33-24t33 24q5 8-3 12q-10 6-18 0q-12 5-24 0q-8 6-18 0z"/>
+<path d="M28 38L24 12q14 2 23 12q13-4 26 0q9-10 23-12l-4 26q14 12 10 27l8 6l-11 2l3 8l-12-2q-12 12-30 12t-30-12l-12 2l3-8l-11-2l8-6q-4-15 10-27z"/></g>
+<path d="M30 32l-2-14l12 8zM90 32l2-14l-12 8z" fill="#ffb9c6"/>
+<g fill="#3b2b52"><ellipse cx="42" cy="55" rx="9" ry="11"/><ellipse cx="78" cy="55" rx="9" ry="11"/></g>
+<g fill="#fff"><circle cx="45" cy="50" r="4"/><circle cx="81" cy="50" r="4"/><circle cx="39" cy="61" r="2"/><circle cx="75" cy="61" r="2"/></g>
+<g fill="#ffb9c6"><ellipse cx="30" cy="68" rx="7" ry="4"/><ellipse cx="90" cy="68" rx="7" ry="4"/><path d="M56 64h8l-4 5z"/></g>
+<path d="M52 72q4 5 8-2q4 7 8 2" fill="none" stroke="#8a6f66" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+<div id="level"></div><progress id="bar" max="100" value="0" aria-label="XP"></progress>
+<small id="status">Memuatkan…</small>
+<div class="grid" id="quests"></div>
+<h2>Tugasan murid</h2>
+<form id="task">
+<label>Subjek<input name="subject" list="subs" required></label>
+<label>Tugasan<input name="text" required></label>
+<label>Kelas<select name="cls" required></select></label>
+<label>Tarikh diberi<input type="date" name="given" required></label>
+<label>Tarikh hantar<input type="date" name="due" required></label>
+<label class="up go" id="formUp" hidden><span>📷 Upload gambar</span><input type="file" accept="image/*" id="formPic"></label>
+<button class="go">Tambah tugasan</button>
+</form>
+<datalist id="subs"></datalist>
+<p>Tekan kelas untuk lihat murid dan tugasan.</p>
+<div id="tabs"></div>
+<details id="roster"><summary></summary><textarea rows="8" aria-label="Nama murid, satu baris satu nama" placeholder="Satu baris satu nama"></textarea><button class="go" id="saveNames">Simpan senarai murid</button></details>
+<div class="grid" id="subjects"></div>
+<h2>Peratus hantar setiap murid</h2>
+<section><ul id="stats"></ul></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const day=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fmt=d=>d.split('-').reverse().join('/');
+const KINDS={daily:['Daily quest',10],main:['Main quest',50],side:['Side quest',20]};
+let items={},col=null,ready=false;
+
+const isDone=i=>i.type==='daily'?i.done===day():!!i.done;
+const times=i=>i.n??(i.done?1:0);
+function save(id,v){
+  if(v)items[id]=v;else delete items[id];
+  render();
+  if(col){const d=col.doc(id);(v?d.set(v):d.delete()).catch(()=>$('#status').textContent='Gagal simpan. Cuba sekali lagi.')}
+  else try{localStorage.setItem('quest',JSON.stringify(items))}catch(e){$('#status').textContent='Tidak dapat simpan pada pelayar ini.'}
+}
+const add=v=>{if(ready)save('i'+Date.now()+Math.random().toString(36).slice(2,6),v)};
+
+const CLASSES=['1 Annajah','2 Annajah','3 Annajah','4 Annajah','5&6 Annajah','4 Ibnu Sina','5 Bukhari Muslim','6 Ibnu Khaldun'];
+let cls=CLASSES[0];const open=new Set();
+const roster=c=>items['r'+CLASSES.indexOf(c)]?.names||[];
+let assets=null;
+async function upload(file){
+  const bmp=await createImageBitmap(file),s=Math.min(1,1200/Math.max(bmp.width,bmp.height));
+  const c=el('canvas',{width:Math.round(bmp.width*s),height:Math.round(bmp.height*s)});
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return (await assets.upload(await new Promise(r=>c.toBlob(r,'image/jpeg',.8)))).id;
+}
+function photo(id,i){
+  const wrap=el('div');
+  if(!assets){wrap.append(el('small',{},'Upload gambar tidak tersedia di sini.'));return wrap}
+  const note=el('small');
+  const input=el('input',{type:'file',accept:'image/*',ariaLabel:'Upload gambar',onchange:async()=>{
+    const file=input.files[0];if(!file)return;note.textContent='Memuat naik…';
+    try{
+      const img=await upload(file);
+      if(!items[id])return;
+      const old=items[id].img;save(id,{...items[id],cls:i.cls,img});
+      if(old)assets.delete(old).catch(()=>{});
+    }catch(e){note.textContent='Gagal muat naik. Cuba gambar lain.'}
+  }});
+  if(i.img)wrap.append(el('img',{src:'/_blob/'+i.img,alt:'Gambar tugasan '+i.text,className:'pic'}),el('button',{type:'button',textContent:'Buang gambar',onclick:()=>{save(id,{...i,img:null});assets.delete(i.img).catch(()=>{})}}));
+  wrap.append(el('label',{className:'up go'},i.img?'📷 Tukar gambar':'📷 Upload gambar',input),note);
+  return wrap;
+}
+function taskRow(id,i){
+  const names=roster(i.cls),got=(i.got||[]).filter(n=>names.includes(n)),full=names.length>0&&got.length===names.length,late=!full&&i.due<day();
+  const del=el('button',{textContent:'Padam',onclick:()=>{if(del.textContent==='Pasti padam?'){save(id,null);if(i.img&&assets)assets.delete(i.img).catch(()=>{})}else del.textContent='Pasti padam?'}});
+  const d=el('details',{open:open.has(id),ontoggle:()=>d.open?open.add(id):open.delete(id)},
+    el('summary',{},el('b',{},i.text),' ('+got.length+'/'+names.length+' dah hantar)'),
+    photo(id,i),
+    names.length?el('ul',{},...names.map(n=>{
+      const box=el('input',{type:'checkbox',checked:got.includes(n),onchange:()=>save(id,{...i,got:box.checked?[...got,n]:got.filter(x=>x!==n)})});
+      return el('li',{},el('label',{},box,n))})):el('p',{},'Isi senarai murid kelas ini dahulu.'),del);
+  return el('li',{className:'task'+(late?' late':'')},el('small',{},'diberi '+fmt(i.given)+', hantar '+fmt(i.due)+(late?' (lewat)':'')+(i.who?', '+i.who:'')),d);
+}
+function pick(c){
+  cls=c;$('#task').elements.cls.value=c;
+  $('#roster textarea').value=$('#roster textarea').defaultValue=roster(c).join('\n');render();
+}
+function row(id,i){
+  const done=isDone(i);
+  const box=el('input',{type:'checkbox',checked:done,ariaLabel:'Siap: '+i.text,onchange:()=>save(id,{...i,done:box.checked?(i.type==='daily'?day():true):false,...(i.type==='daily'?{n:Math.max(0,times(i)+(box.checked?1:-1))}:{})})});
+  const span=el('span',{},i.text);
+  const del=el('button',{textContent:'✕',ariaLabel:'Padam: '+i.text,onclick:()=>{if(del.textContent==='Padam?')save(id,null);else del.textContent='Padam?'}});
+  return el('li',{className:done?'done':''},box,span,del);
+}
+const lists={},rings={};
+for(const [k,[name,xp]] of Object.entries(KINDS)){
+  const input=el('input',{placeholder:'Quest baharu',ariaLabel:name,required:true});
+  const f=el('form',{onsubmit:e=>{e.preventDefault();if(!ready)return;add({type:k,text:input.value,done:false});input.value=''}},input,el('button',{className:'go',textContent:'Tambah'}));
+  lists[k]=el('ul');
+  rings[k]=el('div',{className:'ring',role:'img'},el('b'));
+  const note=k==='daily'?', refresh setiap hari':'';
+  $('#quests').append(el('section',{},el('div',{className:'head'},el('div',{},el('h3',{},name),el('small',{},xp+' XP setiap satu'+note)),rings[k]),lists[k],f));
+}
+function render(){
+  const all=Object.entries(items).sort(([a],[b])=>a.localeCompare(b));
+  for(const k in lists){
+    const mine=all.filter(([,i])=>i.type===k),n=mine.filter(([,i])=>isDone(i)).length,p=mine.length?Math.round(n/mine.length*100):0;
+    lists[k].replaceChildren(...mine.map(([id,i])=>row(id,i)));
+    rings[k].style.setProperty('--p',p);rings[k].firstChild.textContent=p+'%';rings[k].ariaLabel=n+' daripada '+mine.length+' siap';
+  }
+  $('#tabs').replaceChildren(...CLASSES.map(c=>el('button',{type:'button',textContent:c,ariaPressed:String(c===cls),onclick:()=>pick(c)})));
+  $('#roster summary').textContent='Senarai murid '+cls+' ('+roster(cls).length+' orang)';
+  const box=$('#roster textarea'),latest=roster(cls).join('\n');if(box.value===''||(document.activeElement!==box&&box.value===box.defaultValue)){box.value=latest;box.defaultValue=latest}
+  const groups={};
+  all.filter(([,i])=>i.type==='task'&&(i.cls||CLASSES[0])===cls).sort((a,b)=>a[1].due.localeCompare(b[1].due)).forEach(e=>{
+    const key=e[1].subject.trim().toLowerCase();(groups[key]=groups[key]||[]).push(e)});
+  const names=Object.keys(groups).sort();
+  $('#subjects').replaceChildren(...names.map(n=>el('section',{},el('h3',{},groups[n][0][1].subject),el('ul',{},...groups[n].map(([id,i])=>taskRow(id,{...i,cls}))))));
+  if(!names.length)$('#subjects').append(el('p',{},'Belum ada tugasan untuk kelas ini.'));
+  const tasks=all.map(([,i])=>i).filter(i=>i.type==='task'&&(i.cls||CLASSES[0])===cls);
+  const subs={};
+  tasks.forEach(t=>{const k=t.subject.trim().toLowerCase();(subs[k]=subs[k]||[]).push(t)});
+  $('#stats').replaceChildren(...roster(cls).map(name=>{
+    const rings=Object.keys(subs).sort().map(k=>{
+      const list=subs[k],n=list.filter(t=>(t.got||[]).includes(name)).length,p=Math.round(n/list.length*100);
+      const ring=el('div',{className:'ring',role:'img',ariaLabel:list[0].subject+': '+n+' daripada '+list.length},el('b',{},p+'%'));ring.style.setProperty('--p',p);
+      return el('div',{className:'sub'},ring,el('small',{},list[0].subject));
+    });
+    return el('li',{className:'pupil'},el('b',{},name),el('div',{className:'rings'},...(rings.length?rings:[el('small',{},'Belum ada tugasan')])));
+  }));
+  if(!roster(cls).length)$('#stats').append(el('li',{},'Isi senarai murid '+cls+' dahulu.'));
+  $('#subs').replaceChildren(...names.map(n=>el('option',{value:groups[n][0][1].subject})));
+  const xp=all.reduce((s,[,i])=>s+(i.type==='daily'?times(i)*10:KINDS[i.type]&&isDone(i)?KINDS[i.type][1]:i.type==='task'&&roster(i.cls).length&&roster(i.cls).every(n=>(i.got||[]).includes(n))?15:0),0);
+  $('#level').textContent='Tahap '+(1+Math.floor(xp/100))+', '+xp%100+'/100 XP';
+  $('#cat').style.width=(80+Math.min(Math.floor(xp/100),4)*20)+'px';
+  $('#bar').value=xp%100;
+}
+$('#formPic').onchange=()=>$('#formUp span').textContent=$('#formPic').files[0]?'✅ '+$('#formPic').files[0].name:'📷 Upload gambar';
+$('#task').onsubmit=async e=>{
+  e.preventDefault();if(!ready)return;
+  const form=e.target,btn=form.querySelector('button'),v=Object.fromEntries(new FormData(form)),file=$('#formPic').files[0];
+  btn.disabled=true;
+  try{
+    if(file&&assets){btn.textContent='Memuat naik…';v.img=await upload(file)}
+    add({type:'task',got:[],...v});form.elements.text.value='';$('#formPic').value='';$('#formPic').onchange();pick(v.cls);
+  }catch(err){alertPic()}
+  btn.disabled=false;btn.textContent='Tambah tugasan';
+};
+const alertPic=()=>$('#formUp span').textContent='Gagal muat naik. Pilih gambar lain.';
+$('#task').elements.cls.append(...CLASSES.map(c=>el('option',{value:c},c)));
+$('#task').elements.cls.onchange=e=>pick(e.target.value);
+$('#saveNames').onclick=()=>{if(!ready)return;const names=[...new Set($('#roster textarea').value.split('\n').map(n=>n.trim()).filter(Boolean))];save('r'+CLASSES.indexOf(cls),{type:'roster',names})};
+$('#task').elements.given.value=day();
+
+function local(){
+  try{items=JSON.parse(localStorage.getItem('quest'))||{}}catch(e){}
+  ready=true;$('#status').textContent='Disimpan pada pelayar ini sahaja.';render();
+}
+(async()=>{
+  try{
+    const db=window.claude&&await claude.use('db'),user=db&&await claude.use('user'),uid=user&&await user.id();
+    if(!uid)return local();
+    col=db.collection('data/users/'+uid);
+    claude.use('assets').then(a=>{assets=a;$('#formUp').hidden=!a;render()});
+    col.onSnapshot(s=>{
+      items=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data()}]));
+      ready=true;$('#status').textContent='Disimpan dalam akaun anda.';render();
+    },()=>$('#status').textContent='Gagal memuatkan data.');
+  }catch(e){col=null;local()}
+})();
+render();
+let today=day();
+const refresh=()=>{if(day()!==today){today=day();render()}};
+setInterval(refresh,30000);
+document.addEventListener('visibilitychange',refresh);
+</script>
+</body>
+</html>
